@@ -1,3 +1,6 @@
+/* Import FAB styles */
+@import './InvoicesPageFAB.css';
+
 .invoices-page-container {
   padding: 0;
   height: 100%;
@@ -6,9 +9,6 @@
   background-color: var(--bg-primary);
   overflow-y: auto;
 }
-
-/* Import FAB styles */
-@import './InvoicesPageFAB.css';
 
 .stats-grid {
   display: grid;
