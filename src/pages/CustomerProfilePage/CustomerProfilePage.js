@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
 import DashboardTemplate from '../../components/templates/DashboardTemplate/DashboardTemplate';
 import CustomerProfileHeader from '../../components/organisms/CustomerProfileHeader/CustomerProfileHeader';
@@ -11,7 +11,7 @@ import Toast from '../../components/atoms/Toast/Toast';
 import { getCustomerById } from '../../services/customersService';
 import { getCustomerCreditSummary, getCustomerUdhar, getCustomerStatement } from '../../services/creditsService';
 import { getAdvanceBalance, getAdvanceLedger } from '../../services/advanceService';
-import { getInvoices } from '../../services/invoicesService';
+import useInvoicePages from '../../hooks/useInvoicePages';
 import InvoiceTable from '../../components/organisms/InvoiceTable/InvoiceTable';
 import InvoiceDetailModal from '../../components/molecules/InvoiceDetailModal/InvoiceDetailModal';
 import RecordPaymentModal from '../../components/molecules/RecordPaymentModal/RecordPaymentModal';
@@ -127,8 +127,7 @@ const CustomerProfilePage = () => {
   const [creditSummary, setCreditSummary] = useState(null);
   const [credits, setCredits] = useState([]);
   const [statement, setStatement] = useState(null);
-  const [invoices, setInvoices] = useState([]);
-  const [invoicesLoading, setInvoicesLoading] = useState(false);
+
   const [selectedInvoiceId, setSelectedInvoiceId] = useState(null);
   const [paymentModalInvoice, setPaymentModalInvoice] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -157,10 +156,6 @@ const CustomerProfilePage = () => {
   }, [searchParams, activeTab]);
 
   useEffect(() => {
-    // Load invoices when switching to invoices tab
-    if (activeTab === 'invoices' && invoices.length === 0 && !invoicesLoading) {
-      loadInvoices();
-    }
     // Load advance ledger when switching to advance tab
     if (activeTab === 'advance' && advanceLedger.length === 0 && !advanceLedgerLoading) {
       loadAdvanceLedger();
@@ -214,29 +209,11 @@ const CustomerProfilePage = () => {
     }
   };
 
-  const loadInvoices = async () => {
-    try {
-      setInvoicesLoading(true);
-      const response = await getInvoices({
-        customerId: id,
-        limit: 1000,
-        sortBy: 'invoiceDate',
-        sortOrder: 'desc',
-      });
-      
-      if (response && response.data) {
-        setInvoices(response.data.map(inv => ({
-          ...inv,
-          remainingBalance: Number(inv.totalAmount) - Number(inv.paidAmount),
-        })));
-      }
-    } catch (err) {
-      console.error('Error loading invoices:', err);
-      setToast({ type: 'error', message: 'Failed to load invoices' });
-    } finally {
-      setInvoicesLoading(false);
-    }
-  };
+  const invoiceQuery = useMemo(() => ({ customerId: id }), [id]);
+  const {
+    invoices, loading: invoicesLoading, refresh: loadInvoices,
+    loadingMore, hasMore, loadMore, error: invoiceError,
+  } = useInvoicePages(invoiceQuery, activeTab === 'invoices' && Boolean(id));
 
   const handleRefresh = () => {
     loadCustomerData();
@@ -359,6 +336,12 @@ const CustomerProfilePage = () => {
                 onToggleShowItems={() => {}}
                 navigate={navigate}
               />
+              {invoiceError && <div role="alert">Failed to load invoices.</div>}
+              {(hasMore || invoiceError) && (
+                <button type="button" disabled={loadingMore} onClick={hasMore ? loadMore : loadInvoices}>
+                  {loadingMore ? 'Loading…' : invoiceError ? 'Retry' : 'Load more invoices'}
+                </button>
+              )}
             </div>
           )}
 

@@ -6,7 +6,7 @@ import { writeFirmIdentitySettingsCache } from '../utils/firmIdentity';
 // INVOICE OPERATIONS
 // ============================================
 
-export const getInvoices = async (params = {}) => {
+export const getInvoices = async (params = {}, signal) => {
   const token = localStorage.getItem('authToken');
   const queryParams = new URLSearchParams();
   
@@ -18,6 +18,7 @@ export const getInvoices = async (params = {}) => {
   });
 
   const response = await fetch(buildApiUrl(`/invoices?${queryParams.toString()}`), {
+    signal,
     headers: {
       Authorization: `Bearer ${token}`,
     },

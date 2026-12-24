@@ -1,5 +1,4 @@
 import React, { useState, useCallback, useRef } from 'react';
-import * as XLSX from 'xlsx';
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import Dropdown, { DropdownItem, DropdownDivider } from '../../atoms/Dropdown/Dropdown';
@@ -500,7 +499,8 @@ const ImportExportMenu = ({
   }, [filename, filenameQualifier]);
 
   // ── Perform actual XLSX export after column selection ─────────────────────
-  const doExportExcel = useCallback((flattenedData, selectedCols) => {
+  const doExportExcel = useCallback(async (flattenedData, selectedCols) => {
+    const XLSX = await import('xlsx');
     let worksheet;
     const workbook = XLSX.utils.book_new();
 
@@ -614,7 +614,7 @@ const ImportExportMenu = ({
     if (format === 'csv') {
       doExportCSV(flattenedData, selectedCols);
     } else if (format === 'xlsx') {
-      doExportExcel(flattenedData, selectedCols);
+      await doExportExcel(flattenedData, selectedCols);
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [colPicker, doExportCSV, doExportExcel]);
