@@ -3,28 +3,34 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 import { ThemeProvider } from './contexts/ThemeContext';
 import { AccessPolicyProvider } from './contexts/AccessPolicyContext';
 import ErrorBoundary from './components/ErrorBoundary/ErrorBoundary';
-import LoginPage from './pages/LoginPage/LoginPage';
-import SignupPage from './pages/SignupPage/SignupPage';
-import DashboardPage from './pages/DashboardPage/DashboardPage';
 
-import CustomersPage from './pages/CustomersPage/CustomersPage';
-import CustomerProfilePage from './pages/CustomerProfilePage/CustomerProfilePage';
-import CreditsListPage from './pages/CreditsListPage/CreditsListPage';
-import CreditDetailPage from './pages/CreditDetailPage/CreditDetailPage';
-import CreateCreditPage from './pages/CreateCreditPage/CreateCreditPage';
-import EditCreditPage from './pages/EditCreditPage/EditCreditPage';
-import EditPaymentPage from './pages/EditPaymentPage/EditPaymentPage';
-import RecordPaymentPage from './pages/RecordPaymentPage/RecordPaymentPage';
-import RemindersPage from './pages/RemindersPage/RemindersPage';
-import SettingsPage from './pages/SettingsPage/SettingsPage';
 import ProtectedRoute from './components/ProtectedRoute/ProtectedRoute';
 import PublicRoute from './components/PublicRoute/PublicRoute';
-import InvoicesPage from './pages/InvoicesPage/InvoicesPage';
-import CreateInvoicePage from './pages/CreateInvoicePage/CreateInvoicePage';
-import CreateInvoicePageMobile from './pages/CreateInvoicePage/CreateInvoicePageMobile';
-import ReportsPage from './pages/ReportsPage/ReportsPage';
-import AdvancePage from './pages/AdvancePage/AdvancePage';
+// Load shared controls once so lazy routes cannot impose conflicting CSS orders.
+import './components/atoms/StatusPill/StatusPill.css';
+import './components/atoms/SlideOver/SlideOver.css';
+import './components/atoms/ColumnResizer/ColumnResizer.css';
+import './components/atoms/ScrollToTopButton/ScrollToTopButton.css';
 import './App.css';
+
+const LoginPage = React.lazy(() => import('./pages/LoginPage/LoginPage'));
+const SignupPage = React.lazy(() => import('./pages/SignupPage/SignupPage'));
+const DashboardPage = React.lazy(() => import('./pages/DashboardPage/DashboardPage'));
+const CustomersPage = React.lazy(() => import('./pages/CustomersPage/CustomersPage'));
+const CustomerProfilePage = React.lazy(() => import('./pages/CustomerProfilePage/CustomerProfilePage'));
+const CreditsListPage = React.lazy(() => import('./pages/CreditsListPage/CreditsListPage'));
+const CreditDetailPage = React.lazy(() => import('./pages/CreditDetailPage/CreditDetailPage'));
+const CreateCreditPage = React.lazy(() => import('./pages/CreateCreditPage/CreateCreditPage'));
+const EditCreditPage = React.lazy(() => import('./pages/EditCreditPage/EditCreditPage'));
+const EditPaymentPage = React.lazy(() => import('./pages/EditPaymentPage/EditPaymentPage'));
+const RecordPaymentPage = React.lazy(() => import('./pages/RecordPaymentPage/RecordPaymentPage'));
+const RemindersPage = React.lazy(() => import('./pages/RemindersPage/RemindersPage'));
+const SettingsPage = React.lazy(() => import('./pages/SettingsPage/SettingsPage'));
+const InvoicesPage = React.lazy(() => import('./pages/InvoicesPage/InvoicesPage'));
+const CreateInvoicePage = React.lazy(() => import('./pages/CreateInvoicePage/CreateInvoicePage'));
+const CreateInvoicePageMobile = React.lazy(() => import('./pages/CreateInvoicePage/CreateInvoicePageMobile'));
+const ReportsPage = React.lazy(() => import('./pages/ReportsPage/ReportsPage'));
+const AdvancePage = React.lazy(() => import('./pages/AdvancePage/AdvancePage'));
 
 function App() {
 
@@ -34,6 +40,7 @@ function App() {
         <AccessPolicyProvider>
         <Router>
           <div className="App">
+            <React.Suspense fallback={<div role="status">Loading…</div>}>
             <Routes>
             <Route
               path="/login"
@@ -192,6 +199,7 @@ function App() {
             />
             <Route path="/" element={<Navigate to="/invoices" replace />} />
             </Routes>
+            </React.Suspense>
           </div>
         </Router>
         </AccessPolicyProvider>
