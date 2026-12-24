@@ -1,9 +1,9 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import DashboardTemplate from '../../components/templates/DashboardTemplate/DashboardTemplate';
+import InvoiceTable from '../../components/organisms/InvoiceTable/InvoiceTable';
 import InvoiceDetailModal from '../../components/molecules/InvoiceDetailModal/InvoiceDetailModal';
 import RecordPaymentModal from '../../components/molecules/RecordPaymentModal/RecordPaymentModal';
-import InvoiceTable from '../../components/organisms/InvoiceTable/InvoiceTable';
 import useInvoicePages from '../../hooks/useInvoicePages';
 import './InvoicesPage.css';
 

@@ -6,6 +6,11 @@ import ErrorBoundary from './components/ErrorBoundary/ErrorBoundary';
 
 import ProtectedRoute from './components/ProtectedRoute/ProtectedRoute';
 import PublicRoute from './components/PublicRoute/PublicRoute';
+// Load shared controls once so lazy routes cannot impose conflicting CSS orders.
+import './components/atoms/StatusPill/StatusPill.css';
+import './components/atoms/SlideOver/SlideOver.css';
+import './components/atoms/ColumnResizer/ColumnResizer.css';
+import './components/atoms/ScrollToTopButton/ScrollToTopButton.css';
 import './App.css';
 
 const LoginPage = React.lazy(() => import('./pages/LoginPage/LoginPage'));
